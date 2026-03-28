@@ -1,0 +1,51 @@
+# Activa el modo local para poder probarlo en tu PC sin subirlo a internet
+local_backend: true
+backend:
+  name: git-gateway
+
+# Dónde guarda y lee las imágenes Decap CMS
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: "blog"
+    label: "Blog & Ensayos"
+    folder: "src/content/blog" # Acá guardará los archivos Markdown
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: "Título", name: "title", widget: "string"}
+      - {label: "Fecha", name: "date", widget: "datetime"}
+      - {label: "Imagen Principal", name: "thumbnail", widget: "image", required: false}
+      
+      # TUS SWITCHES DE DISEÑO
+      - label: "Tamaño en Portada (Layout)"
+        name: "layout_size"
+        widget: "select"
+        options: ["hero", "medium", "small"]
+        default: "medium"
+        
+      - label: "Tipo de Contenido"
+        name: "post_type"
+        widget: "select"
+        options: ["blog", "podcast", "video_yt"]
+        default: "blog"
+        
+      - label: "Estilo Tipográfico (H1, H2, H3)"
+        name: "font_style"
+        widget: "select"
+        options: 
+          - label: "Moderna (Plus Jakarta)"
+            value: "sans"
+          - label: "Minimalista (Inter Thin)"
+            value: "inter"
+          - label: "Clásica (EB Garamond)"
+            value: "garamond"
+          - label: "Editorial (Libre Baskerville)"
+            value: "baskerville"
+          - label: "Épica (Cinzel)"
+            value: "cinzel"
+        default: "sans"
+        
+      # EDITOR DE TEXTO
+      - {label: "Cuerpo del texto", name: "body", widget: "markdown"}
